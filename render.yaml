@@ -1,0 +1,5 @@
+services:
+    - type: web
+    name: editofy-server
+    env: docker
+    plan: free
