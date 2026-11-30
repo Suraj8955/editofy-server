@@ -13,8 +13,8 @@ if(!fs.existsSync('uploads')) fs.mkdirSync('uploads');
 if(!fs.existsSync('outputs')) fs.mkdirSync('outputs');
 app.use('/outputs', express.static('outputs'));
 
-app.get('/', (req,res)=> res.send('Editofy REAL Server - Sab Kaam Ready 🔥'));
-
+app.get('/', (req,res)=> res.sendFile(path.join(__dirname, 'edit.html')));
+app.use(express.static(__dirname));
 // SAB KAAM EK API ME
 app.post('/edit-all', upload.single('video'), (req,res)=>{
   const input = req.file.path;
