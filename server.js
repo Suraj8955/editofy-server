@@ -37,7 +37,7 @@ app.post('/edit', upload.single('video'), async (req, res) => {
     if(o.color === 'cinematic') vf += ',eq=contrast=1.15:saturation=1.3';
     if(o.color === 'bright') vf += ',eq=brightness=0.08:contrast=1.1:saturation=1.4';
 
-    exec(`ffmpeg -y -i ${input} -vf "${vf}" -c:a aac ${output}`, (err)=>{
+    exec(`ffmpeg -y -i ${input} -vf "${vf}" -c:v libx264 -c:a aac -map 0:v:0 -map 0:a:0? ${output}`, (err)=>{
       if(err) return res.status(500).json({error: err.message});
       res.download(output);
     });
